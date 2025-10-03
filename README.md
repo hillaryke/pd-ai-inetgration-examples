@@ -3,9 +3,10 @@
 Simple demos showing Pipedream MCP integration with:
 - ✅ **Vercel AI SDK** + GPT-4o (`vercel-ai-sdk-tool.js`) - **Working!**
 - ✅ **Anthropic SDK** + Claude Sonnet 4 (`anthropic-demo.js`) - **Working!**
+- ✅ **Anthropic Direct API** + Claude Sonnet 4.5 (`anthropic-direct-api.js`) - **Working!**
 - ✅ **OpenAI SDK** + GPT-5 (`openai-demo.js`) - **Working!**
 
-**TL;DR:** All three SDKs now support MCP integration with Pipedream!
+**TL;DR:** All SDKs now support MCP integration with Pipedream!
 
 ## Comparison
 
@@ -13,6 +14,7 @@ Simple demos showing Pipedream MCP integration with:
 |-----|--------|---------|-------|
 | **Vercel AI SDK** | ✅ Working | `npm run start:vercel-ai-sdk` | Uses `experimental_createMCPClient` - recommended! |
 | **Anthropic SDK** | ✅ Working | `npm run start:anthropic` | Uses `mcp_servers` with beta API |
+| **Anthropic Direct API** | ✅ Working | `npm run start:anthropic-direct` | Uses native tool use with MCP client |
 | **OpenAI SDK** | ✅ Working | `npm run start:openai` | Uses `responses.create` with MCP tools |
 
 ## Setup
@@ -61,6 +63,18 @@ This demo shows Anthropic's native MCP support using the `mcp_servers` parameter
 3. Automatically calls available MCP tools
 4. Shows the tool calls and results
 
+### Anthropic Direct API Demo (Claude Sonnet 4.5)
+
+```bash
+npm run start:anthropic-direct
+```
+
+This demo shows Anthropic's direct API with manual tool handling:
+1. Connects to Pipedream MCP with Google Calendar app
+2. Uses Claude Sonnet 4.5 with native tool use
+3. Manually handles tool calls and responses
+4. Shows detailed logging of the conversation flow
+
 ### OpenAI SDK Demo (GPT-5)
 
 ```bash
@@ -98,6 +112,15 @@ Uses Anthropic's native MCP support:
 - Uses the `beta.messages.create` API with `mcp_servers` parameter
 
 The Anthropic SDK now supports MCP through the beta API with `mcp_servers` parameter.
+
+### Anthropic Direct API Approach (`anthropic-direct-api.js`)
+Uses Anthropic's direct API with manual tool handling:
+- Manually defines tools from MCP server
+- Handles tool calls and responses in conversation flow
+- Uses the standard `messages.create` API with `tools` parameter
+- Provides detailed logging of the entire conversation
+
+This approach gives you full control over the tool calling process and conversation flow.
 
 ### OpenAI SDK Approach (`openai-demo.js`)
 Uses OpenAI's MCP support:

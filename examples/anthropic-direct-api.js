@@ -74,12 +74,75 @@ async function runAIWithMCP() {
       model: 'claude-sonnet-4-5',
       max_tokens: 1024,
       system: "You are a helpful assistant that can use Pipedream tools to help users with their tasks.",
-      // Convert UI messages (with parts) into model messages required by generateText
       messages: messages,
       tools: tools, // Automatically loads all available tools
     });
 
-    console.log('AI Response:', response);
+    console.log('🤖 Initial Claude response:');
+    console.log('ID:', response.id);
+    console.log('Role:', response.role);
+    console.log('Model:', response.model);
+    console.log('Stop reason:', response.stop_reason);
+    console.log('Usage:', response.usage);
+    console.log('Content:', JSON.stringify(response.content, null, 2));
+
+    // Check if Claude wants to use any tools
+    if (response.content && response.content.some(block => block.type === 'tool_use')) {
+      console.log('\n🔧 Claude wants to use tools!');
+      
+      // Process each tool use
+      for (const block of response.content) {
+        if (block.type === 'tool_use') {
+          console.log(`\n📞 Calling tool: ${block.name}`);
+          console.log(`📝 Tool ID: ${block.id}`);
+          console.log(`📝 Input:`, JSON.stringify(block.input, null, 2));
+          
+          // Call the MCP tool
+          const toolResult = await mcpClient.callTool({
+            name: block.name,
+            arguments: block.input
+          });
+          
+          console.log(`✅ Tool result:`, JSON.stringify(toolResult, null, 2));
+          
+          // Send the tool result back to Claude
+          const followUpResponse = await anthropic.messages.create({
+            model: 'claude-sonnet-4-5',
+            max_tokens: 1024,
+            system: "You are a helpful assistant that can use Pipedream tools to help users with their tasks.",
+            messages: [
+              ...messages,
+              {
+                role: 'assistant',
+                content: response.content
+              },
+              {
+                role: 'user',
+                content: [
+                  {
+                    type: 'tool_result',
+                    tool_use_id: block.id,
+                    content: JSON.stringify(toolResult)
+                  }
+                ]
+              }
+            ],
+            tools: tools
+          });
+
+          console.log('\n🎯 Final response with tool results:');
+          console.log('ID:', followUpResponse.id);
+          console.log('Role:', followUpResponse.role);
+          console.log('Model:', followUpResponse.model);
+          console.log('Stop reason:', followUpResponse.stop_reason);
+          console.log('Usage:', followUpResponse.usage);
+          console.log('Content:', JSON.stringify(followUpResponse.content, null, 2));
+        }
+      }
+    } else {
+      console.log('\n💭 Claude responded without using tools');
+    }
+
   } finally {
     // Clean up MCP client
     await mcpClient.close();
