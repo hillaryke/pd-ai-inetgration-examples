@@ -6,6 +6,7 @@
     "start": "node index.js",
     "start:openai": "node examples/openai-demo.js",
     "start:anthropic": "node examples/anthropic-demo.js",
+    "start:anthropic-direct": "node examples/anthropic-direct-api.js",
     "start:vercel-ai-sdk": "node examples/vercel-ai-sdk-tool.js",
     "start:vercel-ai-sdk-without-tool": "node examples/vercel-ai-sdk-without-tool.js",
     "build": "nuxt build",
