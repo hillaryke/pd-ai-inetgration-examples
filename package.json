@@ -4,6 +4,10 @@
   "type": "module",
   "scripts": {
     "start": "node index.js",
+    "start:openai": "node examples/openai-demo.js",
+    "start:anthropic": "node examples/anthropic-demo.js",
+    "start:vercel-ai-sdk": "node examples/vercel-ai-sdk-tool.js",
+    "start:vercel-ai-sdk-without-tool": "node examples/vercel-ai-sdk-without-tool.js",
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
@@ -12,6 +16,8 @@
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^2.0.23",
+    "@ai-sdk/openai": "^2.0.42",
+    "@anthropic-ai/sdk": "^0.65.0",
     "@heroicons/vue": "^2.2.0",
     "@modelcontextprotocol/sdk": "^1.18.2",
     "@nuxtjs/tailwindcss": "6.14.0",
@@ -19,6 +25,7 @@
     "@pipedream/sdk": "^2.0.11",
     "ai": "^5.0.59",
     "nuxt": "^4.1.2",
+    "openai": "^6.0.1",
     "pinia": "^3.0.3",
     "vue": "^3.5.21",
     "vue-router": "^4.5.1"
